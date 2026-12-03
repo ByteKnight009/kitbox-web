@@ -92,8 +92,8 @@ export default function AttendanceCalculator() {
   });
 
   const [newName, setNewName] = useState('');
-  const [newAttended, setNewAttended] = useState('15');
-  const [newTotal, setNewTotal] = useState('20');
+  const [newAttended, setNewAttended] = useState('');
+  const [newTotal, setNewTotal] = useState('');
   const [newRemaining, setNewRemaining] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -142,8 +142,8 @@ export default function AttendanceCalculator() {
     ]);
 
     setNewName('');
-    setNewAttended('0');
-    setNewTotal('0');
+    setNewAttended('');
+    setNewTotal('');
     setNewRemaining('');
   };
 
@@ -205,19 +205,21 @@ export default function AttendanceCalculator() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
+    <div className="space-y-6">
       {/* Header & Target Selector */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 lg:flex-row lg:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-white">Attendance & Bunk Calculator</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
+            Attendance &amp; Bunk Calculator
+          </h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Track subject-wise safe bunks and recovery targets. Saved locally in your browser.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
-            Target:
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs font-medium uppercase tracking-wider text-zinc-400">
+            Target
           </span>
           {[75, 80, 85].map((preset) => (
             <button
@@ -227,121 +229,182 @@ export default function AttendanceCalculator() {
               className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
                 targetPct === preset
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
               }`}
             >
               {preset}%
             </button>
           ))}
-          <input
-            type="number"
-            min={1}
-            max={99}
-            value={targetPct}
-            onChange={(e) => setTargetPct(Math.min(99, Math.max(1, Number(e.target.value) || 75)))}
-            aria-label="Custom target percentage"
-            className="w-16 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-center text-sm font-semibold text-white focus:border-indigo-500 focus:outline-none"
-          />
+          <div className="flex items-center rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 focus-within:border-indigo-500">
+            <input
+              type="number"
+              min={1}
+              max={99}
+              value={targetPct}
+              onChange={(e) =>
+                setTargetPct(Math.min(99, Math.max(1, Number(e.target.value) || 75)))
+              }
+              aria-label="Custom target percentage"
+              className="w-10 bg-transparent text-center text-sm font-semibold text-white focus:outline-none"
+            />
+            <span className="text-xs font-medium text-zinc-400">%</span>
+          </div>
         </div>
       </div>
 
       {/* Aggregate Overview Bar */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Aggregate Attendance</p>
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+            Aggregate Attendance
+          </p>
           <p
-            className={`mt-1 text-2xl font-bold ${
+            className={`mt-1.5 text-2xl font-bold ${
               aggregate.overallPct >= targetPct ? 'text-emerald-400' : 'text-rose-400'
             }`}
           >
             {aggregate.overallPct.toFixed(2)}%
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
-            {aggregate.totalAttended} / {aggregate.totalConducted} total classes
+          <p className="mt-1 text-xs text-zinc-500">
+            {aggregate.totalAttended} attended out of {aggregate.totalConducted} conducted
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Subjects Below {targetPct}%</p>
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+            Subjects Below {targetPct}%
+          </p>
           <p
-            className={`mt-1 text-2xl font-bold ${
+            className={`mt-1.5 text-2xl font-bold ${
               aggregate.belowTargetCount === 0 ? 'text-emerald-400' : 'text-amber-400'
             }`}
           >
             {aggregate.belowTargetCount} / {subjects.length}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-zinc-500">
             {aggregate.belowTargetCount === 0
               ? 'All subjects above threshold'
               : 'Requires immediate attendance'}
           </p>
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400">Share Status</p>
-            <p className="mt-1 text-sm text-slate-300">Copy plain-text summary</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              Share Status
+            </p>
+            <p className="mt-1.5 text-sm text-zinc-300">Copy plain-text summary</p>
           </div>
           <button
             type="button"
             onClick={copySummary}
-            className="rounded-lg bg-slate-800 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-slate-700"
+            className="shrink-0 rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-zinc-700"
           >
             {copied ? 'Copied!' : 'Copy'}
           </button>
         </div>
       </div>
 
-      {/* Add Subject Form */}
+      {/* Add Subject Form with Explicit Labels */}
       <form
         onSubmit={handleAddSubject}
-        className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:grid-cols-12"
+        className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5"
       >
-        <input
-          type="text"
-          placeholder="Subject / Lab name (e.g., Compiler Design)"
-          value={newName}
-          onChange={(e) => setNewName(e.target.value)}
-          required
-          className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none sm:col-span-5"
-        />
-        <input
-          type="number"
-          min={0}
-          placeholder="Attended"
-          value={newAttended}
-          onChange={(e) => setNewAttended(e.target.value)}
-          required
-          className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none sm:col-span-2"
-        />
-        <input
-          type="number"
-          min={0}
-          placeholder="Conducted"
-          value={newTotal}
-          onChange={(e) => setNewTotal(e.target.value)}
-          required
-          className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none sm:col-span-2"
-        />
-        <input
-          type="number"
-          min={0}
-          placeholder="Left (opt.)"
-          value={newRemaining}
-          onChange={(e) => setNewRemaining(e.target.value)}
-          title="Optional: classes remaining in semester"
-          className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none sm:col-span-1"
-        />
-        <button
-          type="submit"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 sm:col-span-2"
-        >
-          + Add
-        </button>
+        <h2 className="mb-4 text-sm font-semibold text-zinc-200">Add a Subject or Lab</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="sm:col-span-2 lg:col-span-4">
+            <label
+              htmlFor="subject-name"
+              className="mb-1.5 block text-xs font-medium text-zinc-400"
+            >
+              Subject / Course Name
+            </label>
+            <input
+              id="subject-name"
+              type="text"
+              placeholder="e.g., CHE-331 or Compiler Design"
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              required
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            <label
+              htmlFor="subject-attended"
+              className="mb-1.5 block text-xs font-medium text-zinc-400"
+            >
+              Classes Attended
+            </label>
+            <input
+              id="subject-attended"
+              type="number"
+              min={0}
+              placeholder="e.g., 15"
+              value={newAttended}
+              onChange={(e) => setNewAttended(e.target.value)}
+              required
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            <label
+              htmlFor="subject-total"
+              className="mb-1.5 block text-xs font-medium text-zinc-400"
+            >
+              Total Conducted
+            </label>
+            <input
+              id="subject-total"
+              type="number"
+              min={0}
+              placeholder="e.g., 20"
+              value={newTotal}
+              onChange={(e) => setNewTotal(e.target.value)}
+              required
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            <label
+              htmlFor="subject-remaining"
+              className="mb-1.5 block text-xs font-medium text-zinc-400"
+            >
+              Remaining <span className="text-zinc-500">(optional)</span>
+            </label>
+            <input
+              id="subject-remaining"
+              type="number"
+              min={0}
+              placeholder="e.g., 12"
+              value={newRemaining}
+              onChange={(e) => setNewRemaining(e.target.value)}
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-end sm:col-span-2 lg:col-span-2">
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            >
+              + Add Subject
+            </button>
+          </div>
+        </div>
       </form>
 
       {/* Subject Cards */}
       <div className="space-y-3">
+        {subjects.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-500">
+            No subjects added yet. Use the form above to track your courses.
+          </div>
+        )}
+
         {subjects.map((subject) => {
           const stats = calculateStats(
             subject.attended,
@@ -353,12 +416,12 @@ export default function AttendanceCalculator() {
           return (
             <div
               key={subject.id}
-              className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition hover:border-slate-700"
+              className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 transition hover:border-zinc-700"
             >
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2.5">
-                    <h2 className="text-base font-semibold text-white">{subject.name}</h2>
+              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                <div className="min-w-0 flex-1 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="text-base font-semibold text-white">{subject.name}</h3>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                         stats.isSafe
@@ -370,7 +433,22 @@ export default function AttendanceCalculator() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-slate-300">
+                  {/* Visual Progress Bar with Target Marker */}
+                  <div className="relative h-2 w-full max-w-md overflow-hidden rounded-full bg-zinc-800">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${
+                        stats.isSafe ? 'bg-emerald-500' : 'bg-rose-500'
+                      }`}
+                      style={{ width: `${Math.min(100, stats.percentage)}%` }}
+                    />
+                    <div
+                      title={`Target: ${targetPct}%`}
+                      className="absolute top-0 bottom-0 w-0.5 bg-white/70"
+                      style={{ left: `${targetPct}%` }}
+                    />
+                  </div>
+
+                  <p className="text-sm text-zinc-300">
                     {stats.isSafe ? (
                       stats.safeBunks > 0 ? (
                         <>
@@ -400,7 +478,7 @@ export default function AttendanceCalculator() {
                   {stats.maxPossiblePct !== null && (
                     <p
                       className={`text-xs ${
-                        stats.isRecoverable ? 'text-slate-400' : 'text-rose-400 font-medium'
+                        stats.isRecoverable ? 'text-zinc-400' : 'font-medium text-rose-400'
                       }`}
                     >
                       Max possible by semester end ({subject.remaining} left):{' '}
@@ -411,43 +489,53 @@ export default function AttendanceCalculator() {
                 </div>
 
                 {/* Controls */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-300">
-                    <input
-                      type="number"
-                      min={0}
-                      max={subject.total}
-                      value={subject.attended}
-                      onChange={(e) =>
-                        updateCount(subject.id, 'attended', parseInt(e.target.value, 10) || 0)
-                      }
-                      aria-label={`${subject.name} attended`}
-                      className="w-11 bg-transparent text-center font-semibold text-white focus:outline-none"
-                    />
-                    <span className="text-slate-500">/</span>
-                    <input
-                      type="number"
-                      min={0}
-                      value={subject.total}
-                      onChange={(e) =>
-                        updateCount(subject.id, 'total', parseInt(e.target.value, 10) || 0)
-                      }
-                      aria-label={`${subject.name} total`}
-                      className="w-11 bg-transparent text-center font-semibold text-white focus:outline-none"
-                    />
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5">
+                    <div className="flex flex-col items-center">
+                      <span className="text-[10px] uppercase tracking-wider text-zinc-500">
+                        Attended
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={subject.total}
+                        value={subject.attended}
+                        onChange={(e) =>
+                          updateCount(subject.id, 'attended', parseInt(e.target.value, 10) || 0)
+                        }
+                        aria-label={`${subject.name} attended`}
+                        className="w-12 bg-transparent text-center text-sm font-semibold text-white focus:outline-none"
+                      />
+                    </div>
+                    <span className="text-zinc-600">/</span>
+                    <div className="flex flex-col items-center">
+                      <span className="text-[10px] uppercase tracking-wider text-zinc-500">
+                        Total
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        value={subject.total}
+                        onChange={(e) =>
+                          updateCount(subject.id, 'total', parseInt(e.target.value, 10) || 0)
+                        }
+                        aria-label={`${subject.name} total`}
+                        className="w-12 bg-transparent text-center text-sm font-semibold text-white focus:outline-none"
+                      />
+                    </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => logClass(subject.id, true)}
-                    className="rounded-lg bg-emerald-600/20 px-3 py-1.5 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-600/30"
+                    className="rounded-lg bg-emerald-600/20 px-3.5 py-2 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-600/30"
                   >
                     + Present
                   </button>
                   <button
                     type="button"
                     onClick={() => logClass(subject.id, false)}
-                    className="rounded-lg bg-rose-600/20 px-3 py-1.5 text-xs font-semibold text-rose-400 transition hover:bg-rose-600/30"
+                    className="rounded-lg bg-rose-600/20 px-3.5 py-2 text-xs font-semibold text-rose-400 transition hover:bg-rose-600/30"
                   >
                     + Bunk
                   </button>
@@ -455,7 +543,7 @@ export default function AttendanceCalculator() {
                     type="button"
                     onClick={() => removeSubject(subject.id)}
                     aria-label={`Delete ${subject.name}`}
-                    className="rounded-lg px-2 py-1.5 text-xs text-slate-500 transition hover:bg-slate-800 hover:text-rose-400"
+                    className="rounded-lg px-2.5 py-2 text-xs text-zinc-500 transition hover:bg-zinc-800 hover:text-rose-400"
                   >
                     ✕
                   </button>
