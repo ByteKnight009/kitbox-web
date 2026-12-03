@@ -5,6 +5,7 @@ import ImageConverterPdf from '../tools/ImageConverterPdf';
 import BillSplitter from '../tools/BillSplitter';
 import UpiCsvAnalyzer from '../tools/UpiCsvAnalyzer';
 import UrlCleanerQr from '../tools/UrlCleanerQr';
+import AttendanceCalculator from '../tools/AttendanceCalculator';
 
 export interface ToolMeta {
   id: string;
@@ -77,5 +78,15 @@ export const TOOLS: ToolMeta[] = [
     mode: 'Local (Private)',
     keywords: ['url', 'link', 'clean', 'utm', 'qr', 'qrcode', 'svg', 'png'],
     component: UrlCleanerQr,
+  },
+  {
+    id: 'attendance-calculator',
+    name: 'Attendance & Bunk Calculator',
+    description: 'Track subject-wise attendance, safe bunks, and recovery classes locally in your browser.',
+    path: '/tools/attendance',
+    category: 'Student & Study',
+    mode: 'Local (Private)',
+    keywords: ['attendance', 'bunk', 'college', 'classes', '75%', 'percentage', 'tracker', 'student'],
+    component: AttendanceCalculator,
   },
 ];
