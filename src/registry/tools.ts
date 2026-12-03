@@ -1,14 +1,4 @@
-import type { ComponentType } from 'react';
-import FormPhotoResizer from '../tools/FormPhotoResizer';
-import PdfSuite from '../tools/PdfSuite';
-import ImageConverterPdf from '../tools/ImageConverterPdf';
-import BillSplitter from '../tools/BillSplitter';
-import UpiCsvAnalyzer from '../tools/UpiCsvAnalyzer';
-import UrlCleanerQr from '../tools/UrlCleanerQr';
-import AttendanceCalculator from '../tools/AttendanceCalculator';
-import CgpaCalculator from '../tools/CgpaCalculator';
-import TextDiffCounter from '../tools/TextDiffCounter';
-import JsonFormatterCsv from '../tools/JsonFormatterCsv';
+import { lazy, type ComponentType } from 'react';
 
 export interface ToolMeta {
   id: string;
@@ -30,7 +20,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Files & Images',
     mode: 'Local (Private)',
     keywords: ['photo', 'signature', 'resize', 'kb', 'exam', 'portal', 'compress'],
-    component: FormPhotoResizer,
+    component: lazy(() => import('../tools/FormPhotoResizer')),
   },
   {
     id: 'pdf-suite',
@@ -40,7 +30,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Files & Images',
     mode: 'Local (Private)',
     keywords: ['pdf', 'merge', 'split', 'extract', 'combine', 'pages'],
-    component: PdfSuite,
+    component: lazy(() => import('../tools/PdfSuite')),
   },
   {
     id: 'image-converter-pdf',
@@ -50,7 +40,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Files & Images',
     mode: 'Local (Private)',
     keywords: ['image', 'pdf', 'webp', 'png', 'jpg', 'convert', 'zip', 'bulk'],
-    component: ImageConverterPdf,
+    component: lazy(() => import('../tools/ImageConverterPdf')),
   },
   {
     id: 'bill-splitter',
@@ -60,7 +50,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Links & Sharing',
     mode: 'Local (Private)',
     keywords: ['bill', 'split', 'trip', 'expense', 'money', 'friends', 'upi'],
-    component: BillSplitter,
+    component: lazy(() => import('../tools/BillSplitter')),
   },
   {
     id: 'upi-csv-analyzer',
@@ -70,7 +60,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Student & Study',
     mode: 'Local (Private)',
     keywords: ['upi', 'bank', 'csv', 'expense', 'spending', 'finance', 'statement'],
-    component: UpiCsvAnalyzer,
+    component: lazy(() => import('../tools/UpiCsvAnalyzer')),
   },
   {
     id: 'url-cleaner-qr',
@@ -80,7 +70,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Links & Sharing',
     mode: 'Local (Private)',
     keywords: ['url', 'link', 'clean', 'utm', 'qr', 'qrcode', 'svg', 'png'],
-    component: UrlCleanerQr,
+    component: lazy(() => import('../tools/UrlCleanerQr')),
   },
   {
     id: 'attendance-calculator',
@@ -90,7 +80,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Student & Study',
     mode: 'Local (Private)',
     keywords: ['attendance', 'bunk', 'college', 'classes', '75%', 'percentage', 'tracker', 'student'],
-    component: AttendanceCalculator,
+    component: lazy(() => import('../tools/AttendanceCalculator')),
   },
   {
     id: 'cgpa-calculator',
@@ -100,7 +90,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'Student & Study',
     mode: 'Local (Private)',
     keywords: ['sgpa', 'cgpa', 'cpi', 'spi', 'gpa', 'grades', 'credits', 'college', 'target'],
-    component: CgpaCalculator,
+    component: lazy(() => import('../tools/CgpaCalculator')),
   },
   {
     id: 'text-diff-counter',
@@ -110,7 +100,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'AI & Text',
     mode: 'Local (Private)',
     keywords: ['diff', 'compare', 'text', 'code', 'tokens', 'llm', 'word', 'counter', 'patch'],
-    component: TextDiffCounter,
+    component: lazy(() => import('../tools/TextDiffCounter')),
   },
   {
     id: 'json-formatter-csv',
@@ -120,6 +110,106 @@ export const TOOLS: ToolMeta[] = [
     category: 'AI & Text',
     mode: 'Local (Private)',
     keywords: ['json', 'format', 'pretty', 'minify', 'validate', 'csv', 'convert', 'table'],
-    component: JsonFormatterCsv,
+    component: lazy(() => import('../tools/JsonFormatterCsv')),
+  },
+  {
+    id: 'pomodoro-focus',
+    name: 'Study Timer & Pomodoro Tracker',
+    description: 'Drift-free Pomodoro focus timer with audio chime, task checklist, and local session counter.',
+    path: '/tools/pomodoro-focus',
+    category: 'Student & Study',
+    mode: 'Local (Private)',
+    keywords: ['pomodoro', 'timer', 'study', 'focus', 'break', 'productivity', 'tasks'],
+    component: lazy(() => import('../tools/PomodoroFocus')),
+  },
+  {
+    id: 'password-generator',
+    name: 'Cryptographic Password & Passphrase Generator',
+    description: 'Generate high-entropy passwords and memorable passphrases offline using Web Crypto CSPRNG.',
+    path: '/tools/password-generator',
+    category: 'Links & Sharing',
+    mode: 'Local (Private)',
+    keywords: ['password', 'passphrase', 'security', 'crypto', 'generator', 'entropy', 'random'],
+    component: lazy(() => import('../tools/PasswordGenerator')),
+  },
+  {
+    id: 'markdown-preview',
+    name: 'Live Markdown Editor & HTML Exporter',
+    description: 'Write Markdown with quick formatting shortcuts, live preview, and .md or .html downloads.',
+    path: '/tools/markdown-preview',
+    category: 'AI & Text',
+    mode: 'Local (Private)',
+    keywords: ['markdown', 'md', 'preview', 'html', 'editor', 'readme', 'notes'],
+    component: lazy(() => import('../tools/MarkdownPreview')),
+  },
+  {
+    id: 'regex-tester',
+    name: 'Regex Tester & Match Inspector',
+    description: 'Test regular expressions with capture group inspection, replacement preview, and common presets.',
+    path: '/tools/regex-tester',
+    category: 'AI & Text',
+    mode: 'Local (Private)',
+    keywords: ['regex', 'regexp', 'pattern', 'match', 'replace', 'upi', 'email', 'validation'],
+    component: lazy(() => import('../tools/RegexTester')),
+  },
+  {
+    id: 'jwt-base64',
+    name: 'JWT Inspector & UTF-8 Base64 Tool',
+    description: 'Decode JWT headers, claims, and expiry timestamps offline, plus UTF-8 Base64 encoding/decoding.',
+    path: '/tools/jwt-base64',
+    category: 'AI & Text',
+    mode: 'Local (Private)',
+    keywords: ['jwt', 'token', 'decode', 'base64', 'encode', 'auth', 'claims', 'utf8'],
+    component: lazy(() => import('../tools/Base64JwtInspector')),
+  },
+  {
+    id: 'unit-converter',
+    name: 'Engineering, Unit & Number Base Converter',
+    description: 'Convert Data Storage (KB/KiB/MB/MiB), Pressure, Temperature, Length, Energy, and Dec/Hex/Bin.',
+    path: '/tools/unit-converter',
+    category: 'Student & Study',
+    mode: 'Local (Private)',
+    keywords: ['unit', 'convert', 'bytes', 'gib', 'pressure', 'temperature', 'hex', 'binary'],
+    component: lazy(() => import('../tools/UnitConverter')),
+  },
+  {
+    id: 'color-tools',
+    name: 'Color Contrast & CSS Gradient Studio',
+    description: 'Convert HEX/RGB/HSL, check WCAG AA/AAA text contrast ratios, generate shades, and build CSS gradients.',
+    path: '/tools/color-tools',
+    category: 'Files & Images',
+    mode: 'Local (Private)',
+    keywords: ['color', 'hex', 'rgb', 'hsl', 'contrast', 'wcag', 'gradient', 'css', 'palette'],
+    component: lazy(() => import('../tools/ColorPaletteCss')),
+  },
+  {
+    id: 'finance-planner',
+    name: 'SIP Compounding & Loan EMI Planner',
+    description: 'Model SIP wealth growth with inflation adjustment or inspect year-by-year loan EMI amortization.',
+    path: '/tools/finance-planner',
+    category: 'Student & Study',
+    mode: 'Local (Private)',
+    keywords: ['sip', 'emi', 'loan', 'interest', 'compound', 'finance', 'investment', 'calculator'],
+    component: lazy(() => import('../tools/EmiSipCalculator')),
+  },
+  {
+    id: 'cron-epoch',
+    name: 'Unix Epoch & Cron Expression Parser',
+    description: 'Convert Unix timestamps (seconds/ms) and preview the next 5 scheduled runs of any 5-field cron.',
+    path: '/tools/cron-epoch',
+    category: 'AI & Text',
+    mode: 'Local (Private)',
+    keywords: ['unix', 'epoch', 'timestamp', 'cron', 'schedule', 'date', 'time', 'utc'],
+    component: lazy(() => import('../tools/CronEpochTool')),
+  },
+  {
+    id: 'csv-cleaner',
+    name: 'CSV Viewer, Cleaner & JSON Exporter',
+    description: 'Filter CSV rows, trim whitespace, remove duplicates, and export cleaned CSV or JSON files.',
+    path: '/tools/csv-cleaner',
+    category: 'Files & Images',
+    mode: 'Local (Private)',
+    keywords: ['csv', 'table', 'clean', 'deduplicate', 'filter', 'json', 'spreadsheet', 'export'],
+    component: lazy(() => import('../tools/CsvViewerCleaner')),
   },
 ];
