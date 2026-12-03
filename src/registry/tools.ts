@@ -6,6 +6,9 @@ import BillSplitter from '../tools/BillSplitter';
 import UpiCsvAnalyzer from '../tools/UpiCsvAnalyzer';
 import UrlCleanerQr from '../tools/UrlCleanerQr';
 import AttendanceCalculator from '../tools/AttendanceCalculator';
+import CgpaCalculator from '../tools/CgpaCalculator';
+import TextDiffCounter from '../tools/TextDiffCounter';
+import JsonFormatterCsv from '../tools/JsonFormatterCsv';
 
 export interface ToolMeta {
   id: string;
@@ -88,5 +91,35 @@ export const TOOLS: ToolMeta[] = [
     mode: 'Local (Private)',
     keywords: ['attendance', 'bunk', 'college', 'classes', '75%', 'percentage', 'tracker', 'student'],
     component: AttendanceCalculator,
+  },
+  {
+    id: 'cgpa-calculator',
+    name: 'SGPA / CGPA & Target SPI Calculator',
+    description: 'Compute credit-weighted SGPA, export CSV backups, and plan the SPI needed for your target CGPA.',
+    path: '/tools/cgpa-calculator',
+    category: 'Student & Study',
+    mode: 'Local (Private)',
+    keywords: ['sgpa', 'cgpa', 'cpi', 'spi', 'gpa', 'grades', 'credits', 'college', 'target'],
+    component: CgpaCalculator,
+  },
+  {
+    id: 'text-diff-counter',
+    name: 'Text Diff Checker & LLM Token Counter',
+    description: 'Compare text or code line-by-line and check live word, character, and estimated LLM token counts.',
+    path: '/tools/text-diff',
+    category: 'AI & Text',
+    mode: 'Local (Private)',
+    keywords: ['diff', 'compare', 'text', 'code', 'tokens', 'llm', 'word', 'counter', 'patch'],
+    component: TextDiffCounter,
+  },
+  {
+    id: 'json-formatter-csv',
+    name: 'JSON Formatter & JSON-to-CSV Converter',
+    description: 'Validate, pretty-print, minify, sort keys, and convert JSON arrays into downloadable CSV tables.',
+    path: '/tools/json-tools',
+    category: 'AI & Text',
+    mode: 'Local (Private)',
+    keywords: ['json', 'format', 'pretty', 'minify', 'validate', 'csv', 'convert', 'table'],
+    component: JsonFormatterCsv,
   },
 ];
