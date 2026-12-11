@@ -352,14 +352,4 @@ export const TOOLS: ToolMeta[] = [
     keywords: ['csv', 'table', 'clean', 'deduplicate', 'filter', 'json', 'spreadsheet', 'export'],
     component: lazy(() => import('../tools/CsvViewerCleaner')),
   },
-  {
-    id: 'youtube-downloader',
-    name: 'YouTube Video Downloader & Inspector',
-    description: 'Inspect YouTube links, fetch downloadable formats via an extractor API, or get exact failure diagnostics.',
-    path: '/tools/youtube-downloader',
-    category: 'Links & Sharing',
-    mode: 'Cloud Assisted',
-    keywords: ['youtube', 'video', 'download', 'mp4', 'mp3', 'audio', 'shorts', 'yt-dlp', 'thumbnail'],
-    component: lazy(() => import('../tools/YouTubeDownloader')),
-  },
 ];
